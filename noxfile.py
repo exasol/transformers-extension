@@ -38,7 +38,7 @@ def export_slc(session: nox.Session):
         container_builder.export(EXPORT_PATH)
 
 
-@nox.session(name="test:integration", python=False)
+@nox.session(name="xtest:integration", python=False)
 def te_integration_test_overwrite(session) -> None:
     """Runs all integration tests with all backends"""
     # Overwrite for python toolbox tests:integration task,
