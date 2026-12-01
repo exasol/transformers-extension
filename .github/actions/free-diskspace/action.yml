@@ -10,7 +10,7 @@ runs:
           echo -e "Before cleaning:\n"
           TF=$(mktemp)
           echo -e "mktemp -> $TF\n"
-          ls -ld (dirname "$TF")
+          ls -ld $(dirname "$TF")
           mount
           echo ""
           df -ah
