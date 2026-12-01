@@ -38,23 +38,22 @@ jobs:
         uses: $/.github/actions/free-diskspace
 
       - name: Setup Python & Poetry Environment
-        uses: exasol/python-toolbox/.github/actions/python-environment@v12
+        uses: exasol/python-toolbox/.github/actions/python-environment@v13
         with:
           python-version: ${{ matrix.python_versions }}
           poetry-version: "2.3.0"
 
-      - name: Run without_db_integration_tests
-        env:
-          EXASOL_VERSION: ${{ matrix.exasol-version }}
+      - name: Run integration tests without database
         run: |
           printf 'yes\n' | poetry cache clear --all
-          poetry run -- nox -s without_db_integration_tests -- --coverage --db-version "$EXASOL_VERSION"
+          poetry run -- nox -s test:integration -- --setup-show -s --coverage \
+            --paths test/integration_tests/without_db
 
       - name: Upload Artifacts
         id: upload-artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: coverage-python${{ matrix.python_versions }}-exasol${{ matrix.exasol-version }}-slow
+          name: coverage-python${{ matrix.python_versions }}-slow-no_database
           path: .coverage
           include-hidden-files: true
           overwrite: false
