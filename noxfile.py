@@ -19,9 +19,7 @@ from exasol_transformers_extension.deployment.language_container import (
 from exasol_transformers_extension.deployment.write_create_script import (
     write_create_script,
 )
-from noxconfig import (
-    PROJECT_CONFIG,
-)
+from noxconfig import PROJECT_CONFIG
 
 sys.path += [str(Path().parent.absolute())]
 ROOT_PATH = Path(__file__).parent
@@ -36,80 +34,6 @@ def export_slc(session: nox.Session):
     """Exports Transformers Extension Script Language Container"""
     with language_container_factory() as container_builder:
         container_builder.export(EXPORT_PATH)
-
-
-@nox.session(name="xtest:integration", python=False)
-def te_integration_test_overwrite(session) -> None:
-    """Runs all integration tests with all backends"""
-    # Overwrite for python toolbox tests:integration task,
-    # because we need additional parameters
-
-    # We need to use an external database here, because the itde plugin doesn't
-    # provide all necessary options to
-    # configure the database. See the start_database session.
-
-    session.run(
-        "pytest",
-        "--setup-show",
-        "-s",
-        "--backend=all",
-        "--itde-db-version=external",
-        "test/integration_tests",
-    )
-
-
-@nox.session(python=False)
-def saas_integration_tests(session):
-    """
-    Runs all integration tests with saas backend
-    """
-    # We need to use an external database here, because the itde plugin doesn't
-    # provide all necessary options to
-    # configure the database. See the start_database session.
-    test_targets = session.posargs or PROJECT_CONFIG.saas_integration_test_files
-    session.run(
-        "pytest",
-        "--setup-show",
-        "-s",
-        "--backend=saas",
-        *test_targets,
-    )
-
-
-@nox.session(python=False)
-def onprem_integration_tests(session):
-    """
-    Runs all integration tests with onprem backend
-    """
-    # We need to use an external database here, because the itde plugin doesn't
-    # provide all necessary options to
-    # configure the database. See the start_database session.
-    test_targets = session.posargs or ["test/integration_tests/with_db"]
-    session.run(
-        "pytest",
-        "--setup-show",
-        "-s",
-        "--backend=onprem",
-        "--itde-db-version=external",
-        *test_targets,
-    )
-
-
-@nox.session(python=False)
-def without_db_integration_tests(session):
-    """
-    Runs only non-db integration tests
-    """
-    # We need to use an external database here, because the itde plugin doesn't
-    # provide all necessary options to
-    # configure the database. See the start_database session.
-    session.run(
-        "pytest",
-        "--setup-show",
-        "-s",
-        "--itde-db-version=external",
-        "test/integration_tests/without_db",
-    )
 
 
 @nox.session(python=False)

@@ -52,8 +52,19 @@ jobs:
       - name: export slc
         run: poetry run -- nox -s export_slc
 
-      - name: Run test saas_integration_tests
-        run: poetry run -- nox -s saas_integration_tests
+      - name: Run Integration tests with SaaS database instance
+        run: |
+          DIR=test/integration_tests/with_db
+          poetry run -- nox -s test:integration -- --setup-show -s \
+            --backend=saas --paths \
+                 $DIR/deployment/test_deploy_cli.py \
+                 $DIR/test_upload_model.py \
+                 $DIR/udfs/test_model_downloader_udf_script.py \
+                 $DIR/udfs/test_prediction_with_downloader_udf.py \
+                 $DIR/udfs/test_delete_model.py \
+                 $DIR/udfs/test_ls_models_script.py \
+                 $DIR/udfs/test_ai_sentiment_script.py \
+                 $DIR/udfs/test_ai_answer_extended_script.py
         env:
           DOCKER_USER: ${{ secrets.DOCKER_USER }}
           DOCKER_PASSWD: ${{ secrets.DOCKER_PASSWORD }}

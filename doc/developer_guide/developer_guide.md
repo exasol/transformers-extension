@@ -47,11 +47,13 @@ Start a test database and run all integration tests:
       poetry run -- nox -s start_database
       poetry run -- nox -s test:integration
 ```
-run parts of the integration tests:
+
+Run only selected integration tests:
 ```bash
-      poetry run -- nox -s onprem_integration_tests
-      poetry run -- nox -s saas_integration_tests
-      poetry run -- nox -s without_db_integration_tests
+      poetry run -- nox -s test:integration -- \
+            --backend=onprem --itde-db-version=external \
+            --paths test/integration_tests/with_db
+      poetry run -- nox -s test:integration --paths test/integration_tests/without_db
 ```
 You can find more information regarding the tests in the [Tests](#tests) section below
 

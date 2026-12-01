@@ -26,7 +26,7 @@ jobs:
       matrix: ${{ fromJson(needs.build-matrix.outputs.matrix) }}
     runs-on:
       labels: int-linux-x64-4core-ubuntu26.04-1
-    name: Onprem Integration Tests (${{ matrix.onprem_integration_test_files }})
+    name: Integration Tests with onprem database
     steps:
       - name: Check out Repository
         uses: actions/checkout@v7
@@ -38,7 +38,7 @@ jobs:
         uses: $/.github/actions/free-diskspace
 
       - name: Setup Python & Poetry Environment
-        uses: exasol/python-toolbox/.github/actions/python-environment@v12
+        uses: exasol/python-toolbox/.github/actions/python-environment@v13
         with:
           python-version: '${{ matrix.python_version_for_slow_checks }}'
           poetry-version: '2.3.0'
@@ -49,14 +49,12 @@ jobs:
       - name: Start test Docker-DB
         run: poetry run -- nox -s start_database
 
-      - name: Run test onprem_integration_tests
-        # run: poetry run -- nox -s onprem_integration_tests -- "$ONPREM_INTEGRATION_TEST_FILE"
+      - name: Run Integration tests with onprem database
         run: |
-          poetry run -- nox -s test:integration \
-          -- --backend=onprem --itde-db-version=external --coverage \
-          --paths test/integration_tests/with_db/test_smoke.py \
+          poetry run -- nox -s test:integration -- --setup-show -s --coverage \
+            --backend=onprem --itde-db-version=external \
+            --paths test/integration_tests/with_db \
         env: # Set the secret as an input
-          # ONPREM_INTEGRATION_TEST_FILE: ${{ matrix.onprem_integration_test_files }}
           DOCKER_USER: ${{ secrets.DOCKER_USER }}
           DOCKER_PASSWD: ${{ secrets.DOCKER_PASSWORD }}
 
@@ -64,7 +62,7 @@ jobs:
         id: upload-artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: coverage-python${{ matrix.python_version_for_slow_checks }}-slow-on-prem
+          name: coverage-python${{ matrix.python_version_for_slow_checks }}-slow-onprem-db
           path: .coverage
           include-hidden-files: true
           overwrite: false
