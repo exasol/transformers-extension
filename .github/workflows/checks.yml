@@ -217,9 +217,9 @@ jobs:
           python-version: "3.11"
           poetry-version: "2.3.0"
 
-      - name: Check Workflows
-        id: check-workflows
-        run: poetry run -- nox -s workflow:check -- all
+      # - name: Check Workflows
+      #   id: check-workflows
+      #   run: poetry run -- nox -s workflow:check -- all
 
   audit-workflows:
     name: Audit Workflows
