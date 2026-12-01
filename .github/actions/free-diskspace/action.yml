@@ -8,7 +8,9 @@ runs:
         run: |
           echo -e "\n--------------------------------"
           echo -e "Before cleaning:\n"
-          echo -e "TMPDIR = \"$TMPDIR\"\n"
+          TF=$(mktemp)
+          echo -e "mktemp -> $TF\n"
+          ls -ld (dirname "$TF")
           mount
           echo ""
           df -ah
