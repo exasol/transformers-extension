@@ -13,7 +13,7 @@ jobs:
     name: Build Matrix
     uses: $/.github/workflows/matrix.yml
     with:
-      matrix_keys_json: '["python_version_for_slow_checks", "onprem_integration_test_files"]'
+      matrix_keys_json: '["python_version_for_slow_checks"]'
     permissions:
       contents: read
 
@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJson(needs.build-matrix.outputs.matrix) }}
     runs-on:
-      labels: int-linux-x64-8core-ubuntu26.04-1
+      labels: int-linux-x64-4core-ubuntu26.04-1
     name: Onprem Integration Tests (${{ matrix.onprem_integration_test_files }})
     steps:
       - name: Check out Repository
@@ -51,10 +51,10 @@ jobs:
 
       - name: Run test onprem_integration_tests
         # run: poetry run -- nox -s onprem_integration_tests -- "$ONPREM_INTEGRATION_TEST_FILE"
-        run: >-
-          poetry run -- nox -s test:integration
-          -- --backend=onprem --itde-db-version=external --coverage
-          --paths test/integration_tests/with_db/test_smoke.py
+        run: |
+          poetry run -- nox -s test:integration \
+          -- --backend=onprem --itde-db-version=external --coverage \
+          --paths test/integration_tests/with_db/test_smoke.py \
         env: # Set the secret as an input
           # ONPREM_INTEGRATION_TEST_FILE: ${{ matrix.onprem_integration_test_files }}
           DOCKER_USER: ${{ secrets.DOCKER_USER }}

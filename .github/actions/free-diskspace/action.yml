@@ -8,6 +8,7 @@ runs:
         run: |
           echo -e "\n--------------------------------"
           echo -e "Before cleaning:\n"
+          echo -e "TMPDIR = \"$TMPDIR\"\n"
           mount
           echo ""
           df -ah
@@ -22,7 +23,5 @@ runs:
           sudo rm -rf /usr/share/dotnet
           echo -e "\n--------------------------------"
           echo -e "After cleaning:\n"
-          mount
-          echo ""
           df -ah
           echo -e "\n--------------------------------"
