@@ -6,6 +6,12 @@ runs:
       - name: Free disk space by removing large directories
         shell: bash
         run: |
+          echo -e "\n--------------------------------"
+          echo -e "Before cleaning:\n"
+          mount
+          echo ""
+          df -ah
+          echo -e "\n--------------------------------"
           sudo rm -rf /usr/local/graalvm/
           sudo rm -rf /usr/local/.ghcup/
           sudo rm -rf /usr/local/share/powershell
@@ -14,3 +20,9 @@ runs:
           sudo rm -rf /opt/ghc
           sudo rm -rf /usr/local/lib/android
           sudo rm -rf /usr/share/dotnet
+          echo -e "\n--------------------------------"
+          echo -e "After cleaning:\n"
+          mount
+          echo ""
+          df -ah
+          echo -e "\n--------------------------------"
