@@ -19,7 +19,6 @@ This release drops support for Python 3.10.
 * Updated dependency `exasol-bucketfs:2.3.0` to `2.3.1`
 * Updated dependency `exasol-python-extension-common:0.16.0` to `1.0.0`
 * Updated dependency `torch:2.14.0` to `2.14.1`
-* Updated dependency `transformers:5.17.0` to `5.20.2`
 
 ### `dev`
 
