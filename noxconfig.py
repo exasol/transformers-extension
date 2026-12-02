@@ -31,7 +31,7 @@ class Config(BaseConfig):
     @computed_field  # type: ignore[misc]
     @property
     def onprem_integration_test_files(self) -> list[str]:
-        path = Path("test/integration_tests/with_db")
+        path = Path("test/integration/with_db")
         return [str(p) for p in find_test_files(path)]
 
     @computed_field  # type: ignore[misc]

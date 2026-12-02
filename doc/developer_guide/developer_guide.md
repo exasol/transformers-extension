@@ -52,8 +52,8 @@ Run only selected integration tests:
 ```bash
       poetry run -- nox -s test:integration -- \
             --backend=onprem --itde-db-version=external \
-            --paths test/integration_tests/with_db
-      poetry run -- nox -s test:integration --paths test/integration_tests/without_db
+            --paths test.integration.with_db
+      poetry run -- nox -s test:integration --paths test.integration.without_db
 ```
 You can find more information regarding the tests in the [Tests](#tests) section below
 
