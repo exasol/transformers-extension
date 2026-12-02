@@ -132,3 +132,17 @@ def updated(_session: Session) -> None:
             "(if you run 'nox -s format:fix' this gets fixed automatically)"
         )
         sys.exit(1)
+
+
+# [
+# 'test.integration.with_db/deployment/test_create_script.py',
+# 'test.integration.with_db/deployment/test_deploy_cli.py',
+# 'test.integration.with_db/utils/test_model_utils.py'
+# ]
+@nox.session(name="x", python=False)
+def x(session: Session) -> None:
+    # print(f'{PROJECT_CONFIG.root_path}')
+    # path = Path("test.integration.with_db")
+    # result = list(find_test_files(path))
+    # print("\n".join(result))
+    print(f"{PROJECT_CONFIG.onprem_integration_test_files}")
