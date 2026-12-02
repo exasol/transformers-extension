@@ -34,35 +34,6 @@ class Config(BaseConfig):
         path = Path("test/integration_tests/with_db")
         return [str(p) for p in find_test_files(path)]
 
-    def _onprem_integration_test_files(self) -> list[str]:
-        """Returns sorted test files collected by pytest for on-prem tests."""
-        test_directory = "test/integration_tests/with_db"
-        try:
-            pytest_collection = run(
-                [
-                    "pytest",
-                    "--collect-only",
-                    "-q",
-                    "--backend=onprem",
-                    "--itde-db-version=external",
-                    test_directory,
-                ],
-                check=True,
-                cwd=self.root_path,
-                stderr=STDOUT,
-                stdout=PIPE,
-                text=True,
-            )
-        except CalledProcessError as error:
-            raise RuntimeError(f"Pytest collection failed:\n{error.stdout}") from error
-        return sorted(
-            {
-                node_id.split("::", maxsplit=1)[0]
-                for node_id in pytest_collection.stdout.splitlines()
-                if node_id.startswith(f"{test_directory}/") and "::" in node_id
-            }
-        )
-
     @computed_field  # type: ignore[misc]
     @property
     def has_documentation(self) -> bool:

@@ -132,4 +132,3 @@ def updated(_session: Session) -> None:
             "(if you run 'nox -s format:fix' this gets fixed automatically)"
         )
         sys.exit(1)
-
