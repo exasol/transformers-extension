@@ -18,10 +18,11 @@ from pydantic import computed_field
 
 
 def find_test_files(path: Path) -> Iterator[Path]:
-    for root, dirs, files in os.walk(PROJECT_CONFIG.root_path / path):
+    project_root = PROJECT_CONFIG.root_path
+    for root, dirs, files in os.walk(project_root / path):
         for f in files:
             if re.match(r"test_.*\.py$", f):
-                yield path / f
+                yield (Path(root) / f).relative_to(project_root)
 
 
 class Config(BaseConfig):
