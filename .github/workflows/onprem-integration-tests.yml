@@ -13,7 +13,7 @@ jobs:
     name: Build Matrix
     uses: $/.github/workflows/matrix.yml
     with:
-      matrix_keys_json: '["python_version_for_slow_checks"]'
+      matrix_keys_json: '["python_version_for_slow_checks", "onprem_integration_test_files"]'
     permissions:
       contents: read
 
@@ -53,8 +53,9 @@ jobs:
         run: |
           poetry run -- nox -s test:integration -- --setup-show -s --coverage \
             --backend=onprem --itde-db-version=external \
-            --paths test/integration_tests/with_db \
+            --paths "$FILE" \
         env: # Set the secret as an input
+          FILE: ${{ matrix.onprem_integration_test_files }}
           DOCKER_USER: ${{ secrets.DOCKER_USER }}
           DOCKER_PASSWD: ${{ secrets.DOCKER_PASSWORD }}
 
