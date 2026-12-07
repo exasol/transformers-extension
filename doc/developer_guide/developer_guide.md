@@ -9,7 +9,7 @@ new transformer tasks and tests.
 There are two ways to install the Transformers Extension Package:
 
 ### 1. Build and install the Python Package
-This project needs Python 3.11 or above installed on the development machine.
+This project needs Python 3.11.5 or above installed on the development machine.
 In addition, in order to build Python packages you need to have the [Poetry](https://python-poetry.org/)
 (>= 2.1.0) package manager. Then you can install and build the `transformers-extension` as follows:
 ```bash
@@ -52,8 +52,8 @@ Run only selected integration tests:
 ```bash
       poetry run -- nox -s test:integration -- \
             --backend=onprem --itde-db-version=external \
-            --paths test.integration.with_db
-      poetry run -- nox -s test:integration --paths test.integration.without_db
+            --paths test/integration/with_db
+      poetry run -- nox -s test:integration --paths test/integration/no_db
 ```
 You can find more information regarding the tests in the [Tests](#tests) section below
 
@@ -289,7 +289,7 @@ are defined under the `test/unit/udf_wrapper_params/` directory.
 #### 2. Integration Tests
 These tests are grouped into two groups and there are separate tests for each
 UDF script in each group:
-- `without db` tests the UDF class and functionality that includes the UDF logic.
+- `no db` tests the UDF class and functionality that includes the UDF logic.
 - `with_db` performs end-to-end test by running the UDF query statements in the database.
 
 The automatic run of the Integration tests on GitHub push are moved into AWS for this repository. They are

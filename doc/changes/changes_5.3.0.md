@@ -2,7 +2,7 @@
 
 ## Summary
 
-This release drops support for Python 3.10, added support for Python 3.14, fixes vulnerabilities by updating dependencies incl. PTB from version 10 to 14, incl. updates to the GitHub workflows and simplifying the workflows by engaging the new PTB option `--paths` to execute only selected integration tests.
+This release drops support for Python versios less than 3.11.5, adds support for Python 3.14, fixes vulnerabilities by updating dependencies incl. PTB from version 10 to 13, incl. updates to the GitHub workflows and simplifying the workflows by engaging the new PTB option `--paths` to execute only selected integration tests.
 
 ## Security Issues
 
@@ -59,7 +59,7 @@ This release fixes vulnerabilities by updating dependencies:
 
 ## Breaking Changes
 
-This release drops support for Python 3.10.
+This release drops support for Python 3.10 and raises the minimum supported Python version to 3.11.5 to avoid vulnerabilities, e.g. in `soupsieve`.
 
 ## Refactorings
 

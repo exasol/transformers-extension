@@ -2,7 +2,7 @@
 
 You are building and improving the exasol-transformers-extension.
 
-You are using Speq-Skill skills where possible. While using a skill, do not switch to a different task. 
+You are using Speq-Skill skills where possible. While using a skill, do not switch to a different task.
 speq:plan is only for planning, speq:implement only for implementing, speq:record only for recoding the results.
 Use Speq-skills Codex default models whenever possible for these skills.
 
@@ -27,7 +27,7 @@ Do not make assumptions. Ask the developer instead.
 ├── fixtures/         # All Fixtures for test setup go here
 ├── integration_tests/utils         # utilities for integration tests
 ├── integration_tests/with_db       # tests for Transformers-Extension/Exasol Database integration
-├── integration_tests/without_db    # tests for transformers/Transformers-Extension integration
+├── integration_tests/no_db         # tests for transformers/Transformers-Extension integration
 ├── unit/deployment/
 ├── unit/transformations/
 ├── unit/udf_wrapper_params/        # all parameterization files for prediction udf unit tests
@@ -47,7 +47,7 @@ All parameterization classes for prediction udf unit tests SHALL be placed in un
 ### Integration Tests
 
 Only run integration tests if you have the necessary permission. Otherwise, the developer needs to run them.
-with_db integration tests need an external docker-db to be setup with "poetry run nox -s "start_database", 
+with_db integration tests need an external docker-db to be setup with "poetry run nox -s "start_database",
 and the tests then need to be configured to use this database.
 
 Do not run the entire Integration test suite. Only run necessary tests.
