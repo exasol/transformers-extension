@@ -66,7 +66,6 @@ This release drops support for Python 3.10 and raises the minimum supported Pyth
 * #429: Removed support for Python 3.10, added support for Python 3.14, and updated to exasol-toolbox version 13.0.0
 * #436: Simplified CI workflows by using new CLI option `--paths` available with PTB version 13
 * #439: Made `test_deploy_cli` independent of Exasol connection named `EXA_AI_MODEL_LOCATION`
-* #332: Unpinned dependency declaration to `numpy`
 
 ## Dependency Updates
 
