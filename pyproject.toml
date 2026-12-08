@@ -32,7 +32,17 @@ dependencies = [
     "bitsandbytes>=0.45.0",
     "exasol-python-extension-common>=0.9.0,<2.0.0",
     "fastar>=0.12,<1",
-    "numpy>=1.26.4,<3",
+    # Numpy is used in
+    # exasol_transformers_extension/udfs/models/transformation/transformation_pipeline.py
+    #
+    # numpy Version must match the one used in the SLC
+    #
+    # SLC version is defined by PEC in file
+    # deployment/language_container/flavor_base/dependencies/Dockerfile
+    #
+    # numpy version is defined in script-languages-release file
+    # flavors/standard-EXASOL-all-python-3.12/packages.yml
+    "numpy==2.4.6",
 ]
 dynamic = ["dependencies"]
 
