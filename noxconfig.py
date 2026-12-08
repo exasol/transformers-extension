@@ -6,12 +6,6 @@ import os
 import re
 from collections.abc import Iterator
 from pathlib import Path
-from subprocess import (
-    PIPE,
-    STDOUT,
-    CalledProcessError,
-    run,
-)
 
 from exasol.toolbox.config import BaseConfig
 from pydantic import computed_field
