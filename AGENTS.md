@@ -11,7 +11,7 @@ Do not make assumptions. Ask the developer instead.
 ### Directory Structure
 
 ```
-.exasol_transformers_extension/
+exasol_transformers_extension/
 ├── deployment/       # Deployment related functionality and constant configuration parameters.
 ├── resources/        # UDF SQL Templates.
 ├── udfs/callers/     # Python Callers for UDFs.
@@ -23,7 +23,7 @@ Do not make assumptions. Ask the developer instead.
 ├── install_default_models.py       # cli call for installling all default models in the bfs
 └── upload_model.py                 # cli call for umploading a local model to the bfs
 
-.test/
+test/
 ├── fixtures/         # All Fixtures for test setup go here
 ├── integration/utils         # utilities for integration tests
 ├── integration/with_db       # tests for Transformers-Extension/Exasol Database integration
