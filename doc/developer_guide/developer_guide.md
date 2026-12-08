@@ -42,10 +42,9 @@ Run unit tests:
 ```bash
       poetry run -- nox -s test:unit
 ```
-Start a test database and run all integration tests:
+Start a test database to run integration tests:
 ```bash
       poetry run -- nox -s start_database
-      poetry run -- nox -s test:integration
 ```
 
 Run only selected integration tests:
@@ -55,6 +54,7 @@ Run only selected integration tests:
             --paths test/integration/with_db
       poetry run -- nox -s test:integration --paths test/integration/no_db
 ```
+
 You can find more information regarding the tests in the [Tests](#tests) section below
 
 ## Python Toolbox
