@@ -1,15 +1,11 @@
 """Nox tasks for starting the test-db and integration tests"""
 
-import os
-import re
 import subprocess
 import sys
 from pathlib import Path
 
 import nox
-from exasol.toolbox.nox._shared import (
-    get_filtered_python_files,
-)
+from exasol.toolbox.nox._shared import get_filtered_python_files
 
 # imports all nox task provided by the toolbox
 from exasol.toolbox.nox.tasks import *  # pylint: disable=wildcard-import disable=unused-wildcard-import
@@ -32,7 +28,7 @@ nox.options.sessions = ["format:fix"]
 
 
 @nox.session(python=False)
-def export_slc(session: nox.Session):
+def export_slc(session: Session):
     """Exports Transformers Extension Script Language Container"""
     with language_container_factory() as container_builder:
         container_builder.export(EXPORT_PATH)
