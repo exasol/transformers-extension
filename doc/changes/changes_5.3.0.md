@@ -1,4 +1,4 @@
-# 5.3.0 - 2026-12-07
+# 5.3.0 - 2026-12-08
 
 ## Summary
 
@@ -75,6 +75,7 @@ This release drops support for Python 3.10 and raises the minimum supported Pyth
 * Updated dependency `exasol-bucketfs:2.3.0` to `2.3.1`
 * Updated dependency `exasol-python-extension-common:0.16.0` to `1.0.0`
 * Updated dependency `torch:2.14.0` to `2.14.1`
+* Updated dependency `numpy:1.26.4` to `2.4.6`
 
 ### `dev`
 
