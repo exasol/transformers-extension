@@ -1,63 +1,81 @@
 # Developer Guide
 
-
-In this developer guide we explain how to build this project and how you can add
-new transformer tasks and tests.
-
+In this developer guide we explain how to build this project and how you can add new transformer tasks and tests.
 
 ## Installation
+
 There are two ways to install the Transformers Extension Package:
 
-### 1. Build and install the Python Package
+### 1. Build and Install the Python Package
+
 This project needs Python 3.11.5 or above installed on the development machine.
 In addition, in order to build Python packages you need to have the [Poetry](https://python-poetry.org/)
 (>= 2.1.0) package manager. Then you can install and build the `transformers-extension` as follows:
+
 ```bash
 poetry install
 poetry build
 ```
 
-### 2. Download and install the pre-build wheel
+### 2. Download and Install the Pre-Built Wheel
+
 Instead of building yourself, the latest version of the Python package of this extension can be downloaded
 from the Releases in the GitHub Repository (see [the latest release](https://github.com/exasol/transformers-extension/releases/latest)).
 Please download the built archive
 `exasol_transformers_extension-<version-number>-py3-none-any.whl`(`transformers_extension.whl` in older versions)
 and install it as follows:
+
 ```bash
 pip install <path/wheel-filename.whl> --extra-index-url https://download.pytorch.org/whl/cpu
 ```
 
-### Check wheel installation
+### Check Wheel Installation
 
 The wheel should be installed in `transformers-extension/dist`. After updating and building a new release
 there may be multiple wheels installed here. This leads to problems, so check and delete the old wheels if necessary.
 You may also need to check
 `transformers-extension/language_container/exasol_transformers_extension_container/flavor_base/release/dist` for the same reason.
 
+### Dependency to `numpy`
+
+The `numpy` version used by TE must match the one defined in the SLC:
+
+* Among other dependencies, file `pyproject.toml` declares TE to depend on `numpy` and `exasol-python-extension-common` (PEC).
+* PEC contains a [Dockerfile](https://github.com/exasol/python-extension-common/blob/main/exasol/python_extension_common/deployment/language_container/flavor_base/dependencies/Dockerfile) using a specific SLC flavor in a specific version of script-languages-release (SLCR).
+* Each version of SLCR has a submodule reference to a specific commit hash of [script-languages](https://github.com/exasol/script-languages) (SLC).
+* There, file [packages.yml](https://github.com/exasol/script-languages/blob/master/flavors/template-Exasol-all-python-3.12/packages.yml) for the specific flavor (template, all python 3.12) then also defines a dependency to `numpy`.
+
+Numpy is used in [transformation_pipeline.py](https://github.com/exasol/transformers-extension/blob/main/exasol_transformers_extension/udfs/models/transformation/transformation_pipeline.py).
+
 ### Run Tests
+
 All unit and integration tests can be run within the Poetry environment created
 for the project using nox. See [the nox file](../../noxfile.py) for all tasks run by nox. There are three tasks for tests.
 
 Run unit tests:
+
 ```bash
-      poetry run -- nox -s test:unit
+poetry run -- nox -s test:unit
 ```
 Start a test database to run integration tests:
+
 ```bash
-      poetry run -- nox -s start_database
+poetry run -- nox -s start_database
 ```
 
 Run only selected integration tests:
+
 ```bash
-      poetry run -- nox -s test:integration -- \
-            --backend=onprem --itde-db-version=external \
-            --paths test/integration/with_db
-      poetry run -- nox -s test:integration --paths test/integration/no_db
+poetry run -- nox -s test:integration -- \
+      --backend=onprem --itde-db-version=external \
+      --paths test/integration/with_db
+poetry run -- nox -s test:integration --paths test/integration/no_db
 ```
 
 You can find more information regarding the tests in the [Tests](#tests) section below
 
 ## Python Toolbox
+
 We use the Python toolbox, however some things are modified for this project,
 mainly because we run our integration tests differently here.
 
@@ -67,45 +85,47 @@ mainly because we run our integration tests differently here.
     and upload the slc at the moment. instead we use release droid with the
     release_droid_upload_github_release_assets workflow for now.
 
-
 ## Add Transformer Tasks
+
 In the transformers-extension library, the 8 most popular NLP tasks provided by
 [Transformers API](https://huggingface.co/docs/transformers/index) have already
 been defined. We created separate UDF scripts for each NLP task. You can find
 these tasks and UDF script usage details in the [User Guide](../user_guide/invoke_models.md).
 This section shows you step by step how to add a new NLP task to this library.
 
-** Note: ** After you finish adding your UDF, please run the "write_create_script"
+**Note:** After you finish adding your UDF, please run the "write_create_script"
 function to generate an updated version of the create_script.
 
 ### 1. Add a UDF Template
+
 The new task's UDF template should be added to the `exasol_transformers_extension/resources/templates/`
 directory. Please pay attention that the UDF script is uses _"SET UDF"_  and the inputs
 are received ordered by pre-determined columns. In addition, the first 4 input
 arguments of the UDF script should be:
 
-  - ```device_id```: To run on GPU, specify the valid cuda device ID. Otherwise,
-  you can provide NULL for this parameter.
-  - ```bucketfs_conn```: The BucketFS connection name
-  - ```sub_dir```: The directory where the model is stored in the BucketFS.
-  - ```model_name```: The name of the model to use for prediction. You can find the
-  details of the models in [huggingface models page](https://huggingface.co/models).
+* `device_id`: To run on GPU, specify the valid cuda device ID. Otherwise, you can provide NULL for this parameter.
+* `bucketfs_conn`: The BucketFS connection name
+* `sub_dir`: The directory where the model is stored in the BucketFS.
+* `model_name`: The name of the model to use for prediction. You can find the details of the models in [huggingface models page](https://huggingface.co/models).
 
 Please note that the output emitted by the UDF is created by adding the model
 inference output to the inputs.
 
 ### 2. Define UDF Caller
+
 Before implementing the UDF logic (examined in item 4 in this section), the
 `run` function responsible for calling the newly created UDF script should be
 defined in `exasol_transformers_extension/udfs/callers/`.
 Also add the new udf to the lists in tests/utils/db_queries.py
 
 ### 3. UDF Template-Caller Matching
+
 The added UDF template and defined UDF caller should be added to the dictionary
 in the `exasol_transformers_extension/deployment/constants.py` script. Thus,
 we know which template belongs to which script during deployment.
 
 ### 4. UDF Script
+
 The UDF script should be a subclass of [BaseModelUDF](../../exasol_transformers_extension/udfs/models/base_model_udf.py).
 
 The UDF class must be defined under the `exasol_transformers_extension/udfs/models/`
@@ -188,24 +208,24 @@ class Ai<name>UDF(BaseModelUDF):
 We have already implemented the following `Transformation`s,
 which you might want to use in your UDF:
 
- - [UniqueModelDataframeTransformation](../../exasol_transformers_extension/udfs/models/transformation/extract_unique_model_dfs.py) :  Splits the input DataFrame into multiple
-    DataFrames, based on which model is found in the model_name,
-    bucketfs_conn and sub_dir columns.
- - [UniqueModelParamsDataframeTransformation](../../exasol_transformers_extension/udfs/models/transformation/extract_unique_model_param_dfs.py) : Splits the input DataFrame into
-    multiple DataFrames, based on which model-parameters are found.
-    Calls PredictionTask.extract_unique_param_based_dataframes, since the
-    model-parameters are tied to the transformers task-type.
- - [PredictionTaskTransformation](../../exasol_transformers_extension/udfs/models/transformation/prediction_task.py) : Calls
-        prediction_task.execute_prediction,
-        prediction_task.create_dataframes_from_predictions,
-        prediction_task.append_predictions_to_input_dataframe
-    and returns a DataFrame containing input and  prediction results.
- - [SpanColumnsTokenClassificationTransformation](../../exasol_transformers_extension/udfs/models/transformation/span_columns.py) : Transformation for adding result span
-   columns to the output of the token-classification prediction task.
- - [SpanColumnsZeroShotTransformation](../../exasol_transformers_extension/udfs/models/transformation/span_columns.py) : Transformation for adding result span columns
-   to the output of the zero-shot-classification prediction task.
- - [RemoveColumnsTransformation](../../exasol_transformers_extension/udfs/models/transformation/remove_columns.py) : Transformation for removing all Columns in removed_columns from the dataframe.
- - [AddDefaultColumnsTransformation](../../exasol_transformers_extension/udfs/models/transformation/add_default_columns.py): Transformation for adding columns in new_columns and filling them with default values from [default_udf_parameters.py](../../exasol_transformers_extension/deployment/default_udf_parameters.py)
+* [UniqueModelDataframeTransformation](../../exasol_transformers_extension/udfs/models/transformation/extract_unique_model_dfs.py) :  Splits the input DataFrame into multiple
+   DataFrames, based on which model is found in the model_name,
+   bucketfs_conn and sub_dir columns.
+* [UniqueModelParamsDataframeTransformation](../../exasol_transformers_extension/udfs/models/transformation/extract_unique_model_param_dfs.py) : Splits the input DataFrame into
+   multiple DataFrames, based on which model-parameters are found.
+   Calls PredictionTask.extract_unique_param_based_dataframes, since the
+   model-parameters are tied to the transformers task-type.
+* [PredictionTaskTransformation](../../exasol_transformers_extension/udfs/models/transformation/prediction_task.py) : Calls
+       prediction_task.execute_prediction,
+       prediction_task.create_dataframes_from_predictions,
+       prediction_task.append_predictions_to_input_dataframe
+   and returns a DataFrame containing input and  prediction results.
+* [SpanColumnsTokenClassificationTransformation](../../exasol_transformers_extension/udfs/models/transformation/span_columns.py) : Transformation for adding result span
+  columns to the output of the token-classification prediction task.
+* [SpanColumnsZeroShotTransformation](../../exasol_transformers_extension/udfs/models/transformation/span_columns.py) : Transformation for adding result span columns
+  to the output of the zero-shot-classification prediction task.
+* [RemoveColumnsTransformation](../../exasol_transformers_extension/udfs/models/transformation/remove_columns.py) : Transformation for removing all Columns in removed_columns from the dataframe.
+* [AddDefaultColumnsTransformation](../../exasol_transformers_extension/udfs/models/transformation/add_default_columns.py): Transformation for adding columns in new_columns and filling them with default values from [default_udf_parameters.py](../../exasol_transformers_extension/deployment/default_udf_parameters.py)
 
 #### 4.2 Implement a new Transformation
 
@@ -262,17 +282,10 @@ directory. This class should extend the [PredictionTask-Protocol](../../exasol_t
 The `PredictionTask` is a Protocol for ensuring the following methods are implemented
 and have correct input and output types:
 
- - `extract_unique_param_based_dataframes` : Even if the data in a given
-dataframe all have the same model, there might be differences within the given
-dataframe with different model parameters (e.g. _top_k_ parameter in [AIFillMaskExtendedUDF](../../exasol_transformers_extension/udfs/models/ai_fill_mask_extended_udf.py)).
-This method is responsible for extracting unique dataframes which share both the
-same model and model parameters.
- - `execute_prediction` : Performs prediction on a given text list using
-recently loaded models.
-- `create_dataframes_from_predictions` : Converts list of predictions to
-pandas dataframe.
-- `append_predictions_to_input_dataframe`: Reformats the dataframe used in
-prediction, such that each input row has a row for each prediction result.
+* `extract_unique_param_based_dataframes` : Even if the data in a given dataframe all have the same model, there might be differences within the given dataframe with different model parameters (e.g. _top_k_ parameter in [AIFillMaskExtendedUDF](../../exasol_transformers_extension/udfs/models/ai_fill_mask_extended_udf.py)). This method is responsible for extracting unique dataframes which share both the same model and model parameters.
+* `execute_prediction` : Performs prediction on a given text list using recently loaded models.
+* `create_dataframes_from_predictions` : Converts list of predictions to pandas dataframe.
+* `append_predictions_to_input_dataframe`: Reformats the dataframe used in prediction, such that each input row has a row for each prediction result.
 
 Moreover, Some parameters can be set to manage the (model)output:
 * we use `desired_fields_in_prediction` to filter the output of the model.
@@ -280,17 +293,20 @@ Moreover, Some parameters can be set to manage the (model)output:
 ## Tests
 
 #### 1. Unit Tests
-- Unit tests use the [udf-mock-python](https://github.com/exasol/udf-mock-python)
-library that tests UDFs locally without a database.
-- Different scenarios with  different UDF inputs and different model parameters
-are defined under the `test/unit/udf_wrapper_params/` directory.
-- These different scenarios are parameterized in the UDF [tests](../../test/unit/udfs).
+
+* Unit tests use the [udf-mock-python](https://github.com/exasol/udf-mock-python)
+  library that tests UDFs locally without a database.
+* Different scenarios with  different UDF inputs and different model parameters
+  are defined under the `test/unit/udf_wrapper_params/` directory.
+* These different scenarios are parameterized in the UDF [tests](../../test/unit/udfs).
 
 #### 2. Integration Tests
+
 These tests are grouped into two groups and there are separate tests for each
 UDF script in each group:
-- `no db` tests the UDF class and functionality that includes the UDF logic.
-- `with_db` performs end-to-end test by running the UDF query statements in the database.
+
+* `no db` tests the UDF class and functionality that includes the UDF logic.
+* `with_db` performs end-to-end test by running the UDF query statements in the database.
 
 The automatic run of the Integration tests on GitHub push are moved into AWS for this repository. They are
 only run if you add `[CodeBuild]` to the commit message.
@@ -298,7 +314,6 @@ Currently, the CodeBuild project is managed manually and is triggered with a web
 For this our aws-ci user is added to this Repository. The webhook can be configured in the AWS CodeBuild
 project directly.
 The CodeBuild project also uses our DockerHub user for the build. For this it has access to the AWS SecretsManager.
-
 
 ## Good to know
 
