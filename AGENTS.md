@@ -25,9 +25,9 @@ Do not make assumptions. Ask the developer instead.
 
 .test/
 ├── fixtures/         # All Fixtures for test setup go here
-├── integration_tests/utils         # utilities for integration tests
-├── integration_tests/with_db       # tests for Transformers-Extension/Exasol Database integration
-├── integration_tests/no_db         # tests for transformers/Transformers-Extension integration
+├── integration/utils         # utilities for integration tests
+├── integration/with_db       # tests for Transformers-Extension/Exasol Database integration
+├── integration/no_db         # tests for transformers/Transformers-Extension integration
 ├── unit/deployment/
 ├── unit/transformations/
 ├── unit/udf_wrapper_params/        # all parameterization files for prediction udf unit tests
