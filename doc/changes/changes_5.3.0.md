@@ -2,7 +2,7 @@
 
 ## Summary
 
-This release drops support for Python versios less than 3.11.5, adds support for Python 3.14, fixes vulnerabilities by updating dependencies incl. PTB from version 10 to 13, incl. updates to the GitHub workflows and simplifying the workflows by engaging the new PTB option `--paths` to execute only selected integration tests.
+This release drops support for Python version less than 3.11.5, adds support for Python 3.14, fixes vulnerabilities by updating dependencies incl. PTB from version 10 to 13, incl. updates to the GitHub workflows and simplifying the workflows by engaging the new PTB option `--paths` to execute only selected integration tests.
 
 ## Security Issues
 
@@ -63,7 +63,7 @@ This release drops support for Python 3.10 and raises the minimum supported Pyth
 
 ## Refactorings
 
-* #429: Removed support for Python 3.10, added support for Python 3.14, and updated to exasol-toolbox version 12.0.0
+* #429: Removed support for Python 3.10, added support for Python 3.14, and updated to exasol-toolbox version 13.0.0
 * #436: Simplified CI workflows by using new CLI option `--paths` available with PTB version 13
 * #439: Made `test_deploy_cli` independent of Exasol connection named `EXA_AI_MODEL_LOCATION`
 * #332: Unpinned dependency declaration to `numpy`
