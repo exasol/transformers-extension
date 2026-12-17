@@ -25,7 +25,7 @@ dependencies = [
     "Jinja2>=3.1.6,<4",
     "importlib-resources>=6.4.0,<7",
     "click>=8.0.4,<9",
-    "pyexasol>=2.0.0,<3",
+    "pyexasol>=2.0.0,<5",
     "exasol-bucketfs>=1.0.0",
     "tenacity>=8.2.2,<9",
     "sacremoses>=0.0.53",
@@ -52,7 +52,7 @@ dev = [
     "nox>=2023.4.22,<2024",
     "pytest-exasol-slc>=0.3.0",
     "pytest-exasol-extension>=1.0.0,<2",
-    "exasol-toolbox>=13.0.0, <14",
+    "exasol-toolbox>=14.0.1, <15",
     "pandas-stubs>=2.2.0,<3",
     "types-toml>=0.10.0,<0.11",
 ]
