@@ -1,6 +1,7 @@
 # Changelog
 
 * [unreleased](unreleased.md)
+* [5.3.1](changes_5.3.1.md)
 * [5.3.0](changes_5.3.0.md)
 * [5.2.1](changes_5.2.1.md)
 * [5.2.0](changes_5.2.0.md)
@@ -35,6 +36,7 @@
 hidden:
 ---
 unreleased
+changes_5.3.1
 changes_5.3.0
 changes_5.2.1
 changes_5.2.0
